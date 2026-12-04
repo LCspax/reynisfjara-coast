@@ -3,7 +3,7 @@
 使用 Three.js 的实时冰岛黑沙滩场景：由程序化地形与海面、体积云、扫描岩体山峦、
 公里级级联阴影组成
 
-![Reynisfjara coast](docs/media/coast.png)
+![Reynisfjara coast with screen-space reflections](docs/media/ssr-on.jpg)
 
 ## 项目概览
 
