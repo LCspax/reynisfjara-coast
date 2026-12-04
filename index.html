@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Reynisfjara black-sand coast: procedural ocean, volumetric clouds, scanned massif, cascaded shadows and a walkable beach."
+    />
+    <title>Reynisfjara Coast — 黑沙滩 · 体积云</title>
+    <link rel="stylesheet" href="/styles/inspector.css" />
+    <link rel="stylesheet" href="/styles/index.css" />
+  </head>
+  <body>
+    <div id="loading">
+      <div id="loading-title">雷尼斯黑沙滩</div>
+      <div id="loading-bar"><i id="loading-fill"></i></div>
+      <div id="loading-meta">
+        <span id="loading-stage">准备渲染器</span>
+        <span id="loading-pct">0%</span>
+      </div>
+      <div id="loading-detail"></div>
+    </div>
+    <a id="to-walk" href="/walk.html" title="进入成品步行体验（无参数面板）">步行体验 <span aria-hidden="true">↗</span></a>
+    <button
+      id="ui-toggle"
+      type="button"
+      aria-pressed="false"
+      aria-label="隐藏界面"
+      title="隐藏界面（H）"
+    >
+      <svg class="ui-eye-open" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M1.4 8s2.6-4.6 6.6-4.6S14.6 8 14.6 8s-2.6 4.6-6.6 4.6S1.4 8 1.4 8Z" />
+        <circle cx="8" cy="8" r="2.1" />
+      </svg>
+      <svg class="ui-eye-off" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M1.4 8s2.6-4.6 6.6-4.6S14.6 8 14.6 8s-2.6 4.6-6.6 4.6S1.4 8 1.4 8Z" />
+        <circle cx="8" cy="8" r="2.1" />
+        <path d="M2.6 13.4 13.4 2.6" />
+      </svg>
+      <span class="ui-toggle-label">隐藏界面</span>
+    </button>
+    <div id="hud">
+      <div id="hud-head">
+        <span id="hud-label">PERFORMANCE</span>
+        <span id="hud-glance"></span>
+        <button
+          id="hud-toggle"
+          type="button"
+          aria-expanded="true"
+          aria-controls="hud-body"
+          aria-label="收起性能面板"
+          title="收起性能面板（P）"
+        >
+          <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.6 5 6.4l2.8-2.8" /></svg>
+        </button>
+      </div>
+      <pre id="hud-body"></pre>
+    </div>
+    <pre id="err"></pre>
+    <script>
+      (function () {
+        const el = document.getElementById("err");
+        const push = (tag, msg) => {
+          el.style.cssText =
+            "position:fixed;left:0;top:0;right:0;max-height:45vh;overflow:auto;margin:0;padding:10px;" +
+            "background:rgba(60,0,0,.94);color:#ffb4b4;font:11px/1.5 monospace;z-index:99;white-space:pre-wrap";
+          el.textContent += "[" + tag + "] " + msg + "\n";
+        };
+        window.addEventListener("error", (e) => push("error", e.message + "\n" + (e.error && e.error.stack ? e.error.stack : "")));
+        window.addEventListener("unhandledrejection", (e) => push("reject", String(e.reason && e.reason.stack ? e.reason.stack : e.reason)));
+        const ce = console.error.bind(console);
+        console.error = function (...a) {
+          push("console", a.map((x) => (x && x.message ? x.message : String(x))).join(" ").slice(0, 3000));
+          ce(...a);
+        };
+      })();
+    </script>
+    <script type="module" src="/src/app.ts"></script>
+  </body>
+</html>

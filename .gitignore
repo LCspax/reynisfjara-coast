@@ -1,0 +1,35 @@
+# Dependencies and build output
+node_modules/
+dist/
+.build-tmp/
+*.tsbuildinfo
+
+# Local environment
+.env
+.env.*
+
+# Local scratch and browser profiles
+.tmp/
+.chrome-prof/
+.npm-cache/
+screenshots/
+*.log
+
+# Root-level diagnostic captures
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+
+# Runtime assets are downloaded with `npm run assets`; credits stay in git.
+public/models/scans/*
+!public/models/scans/CREDITS.md
+public/textures/pbr/*
+!public/textures/pbr/README.md
+public/textures/rock/*
+!public/textures/rock/CREDITS.md
+public/textures/*.jpg
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

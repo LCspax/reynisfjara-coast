@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05070a" />
+    <title>步行体验 · 雷尼斯黑沙滩</title>
+    <link rel="stylesheet" href="/styles/index.css" />
+    <link rel="stylesheet" href="/styles/inspector.css" />
+    <link rel="stylesheet" href="/styles/walk.css" />
+  </head>
+  <body class="walk-mode">
+    <div id="loading">
+      <div id="loading-title">雷尼斯黑沙滩 · 步行体验</div>
+      <div id="loading-bar"><i id="loading-fill"></i></div>
+      <div id="loading-meta">
+        <span id="loading-stage">准备渲染器</span>
+        <span id="loading-pct">0%</span>
+      </div>
+      <div id="loading-detail"></div>
+    </div>
+
+    <!-- app.ts still owns the frame loop; these nodes exist for its HUD/error
+         plumbing but are hidden by walk.css. There is no parameter panel. -->
+    <div id="hud">
+      <div id="hud-head">
+        <span id="hud-label">PERFORMANCE</span>
+        <span id="hud-glance"></span>
+        <button id="hud-toggle" type="button" aria-label="性能面板">
+          <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 3.6 5 6.4l2.8-2.8" /></svg>
+        </button>
+      </div>
+      <pre id="hud-body"></pre>
+    </div>
+    <pre id="err"></pre>
+
+    <div id="vignette" aria-hidden="true"></div>
+
+    <header id="brand">
+      <span class="brand-kicker">REYNISFJARA / WALK</span>
+      <h1>黑沙滩步行体验</h1>
+      <span class="brand-sub">沙 · 雪 · 潮间带</span>
+    </header>
+
+    <a id="back" href="/index.html" title="返回主项目">← 返回主项目</a>
+
+    <div id="state-chip" data-state="idle">
+      <i class="chip-dot" aria-hidden="true"></i>
+      <span id="state-label">静立</span>
+      <span id="state-speed">0.0 m/s</span>
+    </div>
+
+    <!-- Quality of the high-detail sea programs: compiling / ready / failed. -->
+    <p id="quality-note" role="status"></p>
+
+    <div id="crosshair" aria-hidden="true">
+      <i class="ch ch-t"></i><i class="ch ch-b"></i>
+      <i class="ch ch-l"></i><i class="ch ch-r"></i>
+      <i class="ch-dot"></i>
+    </div>
+
+    <div id="hints">
+      <div class="hint-row">
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 行走</span>
+        <span><kbd>Shift</kbd> 奔跑</span>
+        <span><kbd>Space</kbd> 跳跃</span>
+        <span><kbd>Ctrl</kbd> 蹲行</span>
+        <span><kbd>鼠标</kbd> 环视</span>
+      </div>
+      <div class="hint-note">轻点 Shift / Ctrl 可锁定状态 · 向海走进水里，或沿岸走向雪地</div>
+    </div>
+
+    <div id="intro">
+      <div class="intro-card">
+        <p class="intro-kicker">FIRST-PERSON WALK / 成品体验</p>
+        <h2>走进这片海岸</h2>
+        <p class="intro-copy">
+          黑沙会记住你的脚步，雪地也是。站进海里，水会一圈圈荡开。
+        </p>
+        <div class="intro-keys">
+          <div><b>W A S D</b><span>行走</span></div>
+          <div><b>Shift</b><span>奔跑</span></div>
+          <div><b>Space</b><span>跳跃</span></div>
+          <div><b>Ctrl</b><span>蹲行</span></div>
+        </div>
+        <button id="enter" type="button">点击进入</button>
+        <p id="intro-note">建议桌面浏览器 + 键鼠 · Esc 释放鼠标</p>
+        <p id="compile-note" role="status"></p>
+        <button id="retry-detail" type="button" hidden>重新编译高精度海面</button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const el = document.getElementById("err");
+        const push = (tag, msg) => {
+          el.style.cssText =
+            "position:fixed;left:0;top:0;right:0;max-height:45vh;overflow:auto;margin:0;padding:10px;" +
+            "background:rgba(60,0,0,.94);color:#ffb4b4;font:11px/1.5 monospace;z-index:99;white-space:pre-wrap";
+          el.textContent += "[" + tag + "] " + msg + "\n";
+        };
+        window.addEventListener("error", (e) => push("error", e.message + "\n" + (e.error && e.error.stack ? e.error.stack : "")));
+        window.addEventListener("unhandledrejection", (e) => push("reject", String(e.reason && e.reason.stack ? e.reason.stack : e.reason)));
+        const ce = console.error.bind(console);
+        console.error = function (...a) {
+          push("console", a.map((x) => (x && x.message ? x.message : String(x))).join(" ").slice(0, 3000));
+          ce(...a);
+        };
+      })();
+    </script>
+    <script type="module" src="/src/walk/page.ts"></script>
+  </body>
+</html>

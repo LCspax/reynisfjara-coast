@@ -1,0 +1,18 @@
+Foam001 (colour map) - ambientCG - CC0
+https://ambientcg.com/view?id=Foam001
+Used as the near-field foam density mask (water foam, B channel detail) and as the spray sprite alpha.
+
+Ground080 (fine sand), Ground079S (beach gravel), Moss002 (moss), Rock061 (basalt) - ambientCG - CC0
+https://ambientcg.com/view?id=Ground080
+https://ambientcg.com/view?id=Ground079S
+https://ambientcg.com/view?id=Moss002
+https://ambientcg.com/view?id=Rock061
+Used as luminance modulation and tangent-space normal detail for the terrain.
+Colour maps are not used literally: black volcanic sand must remain black.
+
+Additional runtime PBR library (moss + soil), 1K JPG, CC0:
+- Moss 002 - ambientCG - https://ambientcg.com/view?id=Moss002
+- Farm Soil - Poly Haven - https://polyhaven.com/a/farm_soil
+- Mud Forest - Poly Haven - https://polyhaven.com/a/mud_forest
+Run `npm run assets` to download them. Files and channel conventions:
+public/textures/pbr/README.md

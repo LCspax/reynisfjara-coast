@@ -1,0 +1,23 @@
+{
+  "name": "reynisfjara-coast",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "assets": "node scripts/fetch-assets.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lil-gui": "^0.19.2",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.170.0",
+    "fflate": "^0.8.2",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.7"
+  }
+}
